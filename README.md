@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 💬 RAG Chat Frontend
 
-## Getting Started
+Next.js-based UI for **RAG Chat** — connects to the backend (Express + Qdrant + Redis) and provides a streaming chat interface.
 
-First, run the development server:
+---
+
+## 📂 Project Structure
+
+```
+rag-chat-frontend/
+├── public/               # Static assets
+├── src/
+│   ├── app/
+│   │   ├── chat/         # Chat page
+│   │   │   ├── Chat.module.scss  # Scoped chat styles
+│   │   │   └── page.js           # Chat page UI
+│   │   ├── layout.js    # Root layout wrapper
+│   │   └── globals.css  # Global styles
+│   ├── components/
+│   │   └── ChatBubble.jsx  # Chat bubble component
+│   └── lib/
+│       └── api.js       # API helper (calls backend endpoints)
+├── .env.local           # Frontend env (safe to commit without secrets)
+├── package.json
+└── next.config.mjs
+```
+
+---
+
+## ⚙️ Requirements
+
+* **Node.js ≥ 18**
+* Backend (`rag-chat-backend`) running on `http://localhost:3000`
+  (or whatever you configured in `.env.local`).
+
+---
+
+## 🔑 Environment Variables
+
+Create `.env.local` (or update existing):
+
+```ini
+# Point to your backend server
+NEXT_PUBLIC_API_ORIGIN=http://localhost:3000
+```
+
+This will be used in `src/lib/api.js` to make API calls.
+
+---
+
+## 📦 Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 🚀 Run Frontend
+
+### Development Mode
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This starts the Next.js dev server at:
+**[http://localhost:3001](http://localhost:3001)*
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Production Mode
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Build + start production server:
 
-## Learn More
+```bash
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🧩 Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* **Streaming Chat UI** — Messages are rendered as they stream from the backend. (something is wrong, so one shot response is currenly enabled)
+* **Componentized Design** — Chat bubbles (`ChatBubble.jsx`) for clean separation.
+* **Scoped Styles** — Uses `Chat.module.scss` for chat page styling.
+* **API Layer** — Centralized fetch logic in `src/lib/api.js` for maintainability.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🔗 Backend Integration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ensure the backend is running first:
+
+```bash
+cd ../rag-chat-backend
+node src/server.js
+```
+
+Then start the frontend:
+
+```bash
+cd ../rag-chat-frontend
+npm run dev
+```
+
+If you deployed the backend on a different server/port, update `.env.local`:
+
+```ini
+NEXT_PUBLIC_API_ORIGIN=https://your-deployed-backend.com
+```
+
+---
+
+## 🛠️ Development Notes
+
+* This setup **does not use Tailwind** — styling is SCSS-based.
+* Works best when Qdrant + Redis + Backend are all running locally, since it is tested locally on windows OS.
